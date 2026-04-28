@@ -1,0 +1,58 @@
+create database payment_db;
+USE payments_db;
+
+SHOW TABLES;
+
+USE payments_db;
+
+SELECT COUNT(*) FROM transactions;
+
+SELECT * FROM transactions LIMIT 5;
+
+SELECT 
+    COUNT(*) AS total_transactions
+FROM transactions;
+
+SELECT 
+    status,
+    COUNT(*) AS total
+FROM transactions
+GROUP BY status;
+
+SELECT
+	ROUND(AVG(is_success)*100,2) as success_rate
+    FROM transactions;
+
+
+SELECT
+	ROUND(SUM(revenue),2) as total_revenue
+from transactions;
+
+SELECT 
+    payment_method,
+    COUNT(*) AS total_transactions,
+    ROUND(AVG(is_success)*100,2) AS success_rate,
+    ROUND(SUM(revenue),2) AS revenue
+FROM transactions
+GROUP BY payment_method
+ORDER BY total_transactions DESC;
+
+SELECT 
+    failure_reason,
+    COUNT(*) AS failures
+FROM transactions
+WHERE is_failed = 1
+GROUP BY failure_reason
+ORDER BY failures DESC;
+
+SELECT 
+    merchant_name,
+    COUNT(*) AS transactions,
+    ROUND(SUM(revenue),2) AS revenue
+FROM transactions
+WHERE is_success = 1
+GROUP BY merchant_name
+ORDER BY revenue DESC
+LIMIT 10;
+
+
